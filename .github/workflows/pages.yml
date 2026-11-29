@@ -33,5 +33,8 @@ jobs:
         with:
           path: .
           retention-days: 1
+      # 방금 올린 배포 파일이 목록에 잡히기까지 잠깐 걸려서(바로 배포하면 'No artifacts' 실패) 조금 기다림
+      - name: 잠깐 기다리기
+        run: sleep 15
       - id: deployment
         uses: actions/deploy-pages@v4
